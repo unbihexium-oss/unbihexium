@@ -78,7 +78,7 @@
 # Creates a virtual environment in /opt/venv with all dependencies and the
 # Unbihexium package.
 # -----------------------------------------------------------------------------
-FROM python:3.14.7-slim-trixie@sha256:caaf356f40667c496d405780745b9ac25771c189a51dfcc42430d531ea09f8a2 AS builder
+FROM python:3.15.2-slim-trixie@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e AS builder
 
 # Disable the pip cache and version check, silence the root user warning and
 # skip .pyc files, which keeps the build stage small and quiet.
@@ -129,7 +129,7 @@ RUN /opt/build/bin/python -m pip wheel --no-deps --no-build-isolation --wheel-di
 # Stage 2: runtime
 # Contains only the Python runtime and the virtual environment.
 # -----------------------------------------------------------------------------
-FROM python:3.14.7-slim-trixie@sha256:caaf356f40667c496d405780745b9ac25771c189a51dfcc42430d531ea09f8a2 AS runtime
+FROM python:3.15.2-slim-trixie@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e AS runtime
 
 # Package version recorded in the image metadata.
 ARG VERSION=2.0.0
